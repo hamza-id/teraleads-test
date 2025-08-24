@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teraleads Test</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <section class="reviews-section">
+        <div class="reviews-header">
+          <h2>Reviews of Place in Dubai</h2>
+        </div>
+
+        <div class="reviews-carousel">
+          <div class="reviews-container" id="reviewsContainer"></div>
+
+          <div class="carousel-navigation">
+            <button
+              class="nav-btn prev-btn"
+              id="prevBtn"
+              aria-label="Previous"
+              style="display: none;"
+            >
+              <span>&lt;</span>
+            </button>
+
+            <div class="pagination-dots" id="paginationDots">
+              <!-- Pagination dots will be dynamically generated -->
+            </div>
+
+            <button
+              class="nav-btn next-btn"
+              id="nextBtn"
+              aria-label="Next"
+              style="display: none;"
+            >
+              <span>&gt;</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="config-section">
+        <h3>Google Places API Configuration</h3>
+
+        <div class="config-form">
+          <div class="form-group">
+            <label for="apiKey">Google Places API Key:</label>
+            <input
+              type="text"
+              id="apiKey"
+              placeholder="Enter your Google Places API key"
+              value=""
+            />
+          </div>
+          <div class="form-group">
+            <label for="placeId">Place ID:</label>
+            <input
+              type="text"
+              id="placeId"
+              placeholder="Enter Google Place ID"
+            />
+          </div>
+          <button id="loadReviewsBtn" class="config-btn">Load Reviews</button>
+        </div>
+      </section>
+
+      <!-- This is extra section to display some popular places in Dubai bcz some place_ids have no responses available-->
+      <!-- so i have added already for the use -->
+      <section class="places-container">
+        <h3>Popular Places in Dubai</h3>
+        <ul class="places-list">
+          <li class="place-item">
+            <div class="place-info">
+              <div class="place-name">Dubai Mall</div>
+              <div class="place-id">ChIJN1t_tDeuEmsRUsoyG83frY4</div>
+            </div>
+            <button
+              class="use-place-btn"
+              onclick="usePlaceId('ChIJN1t_tDeuEmsRUsoyG83frY4', 'Dubai Mall')"
+            >
+              Use This Place ID
+            </button>
+          </li>
+
+          <li class="place-item">
+            <div class="place-info">
+              <div class="place-name">Burj Khalifa</div>
+              <div class="place-id">ChIJFcBEZofQwxURtANibJcf2gU</div>
+            </div>
+            <button
+              class="use-place-btn"
+              onclick="usePlaceId('ChIJFcBEZofQwxURtANibJcf2gU', 'Burj Khalifa')"
+            >
+              Use This Place ID
+            </button>
+          </li>
+        </ul>
+      </section>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
